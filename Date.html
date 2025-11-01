@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import Date</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #161616;
+            color: #fff;
+        }
+
+        code {
+            background-color: #2d2d2d;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        p.visible {
+            transform: translateX(0);
+            opacity: 1;
+            transition: transform 2s ease, opacity 3s ease;
+        }
+
+        p {
+            transform: translateX(50px);
+            opacity: 0;
+            transition: transform 2s ease, opacity 3s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Importing Date in Javascript</h1>
+    <p>Importing <code>Day</code> from <b><code>Javascript</code></b> is simple. <br></p>
+    <code>
+        let currentDate = new Date();<br>
+        let currentDay = new Date().getDay();<br>
+        document.write("Current Day of the Week (0-6): " + currentDate);
+            <br>
+        let today; <br>
+        switch(currentDay) { <br>
+            case 0: <br>
+                today = "Sunday"; <br>
+                break; <br>
+            case 1: <br>
+                today = "Monday";   <br>
+                break;<br>
+
+            case 2: <br>
+                today = "Tuesday"; <br>
+                break;  <br>
+            case 3: <br>
+                today = "Wednesday"; <br>
+                break; <br>
+            case 4:
+                today = "Thursday"; <br>
+                break;<br>
+            case 5:
+                today = "Friday";<br>
+                break;<br>
+            case 6:<br>
+                today = "Saturday";<br>
+                break;<br>
+        }<br>
+        p.innerHTML = "Today is: " + today + "<br>" + "Current Time Info: " + currentDate;<br><br>
+    </code>
+    <hr>
+    <p id="p">Hello</p>
+    <hr>
+    <script>
+        const p = document.getElementById("p");
+        document.write("You can create a new date object in JavaScript using the following code:<br><br>");
+        document.write("<code>let currentDate = new Date().getDay;</code><br><br>");
+        document.write("This will give you the current date and time.");
+        document.write("<br><br>Example:<br>");
+
+        let currentDate = new Date();
+        let currentDay = currentDate.getDay();
+        document.write("Current Day of the Week (0-6): " + currentDay);
+
+        let today;
+        switch (currentDay) {
+            case 0:
+                today = "Sunday";
+                break;
+            case 1:
+                today = "Monday";
+                break;
+            case 2:
+                today = "Tuesday";
+                break;
+            case 3:
+                today = "Wednesday";
+                break;
+            case 4:
+                today = "Thursday";
+                break;
+            case 5:
+                today = "Friday";
+                break;
+            case 6:
+                today = "Saturday";
+                break;
+        }
+        p.innerHTML = "Today is: " + today + "<br>" + "Current Time Info: " + currentDate;
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    p.classList.add('visible');
+
+                } else {
+                    p.classList.remove('visible');
+                }
+            });
+        }, {
+            threshold: 0.9
+        });
+        observer.observe(p);
+        setInterval(() => {
+            if (confirm("This is Strictly teaching source only,\n no ads, no pop-ups.\nDo you want to know which code does it use?")) {
+                alert("It uses the Kotlin");
+            }
+        }, 10000);
+    </script>
+</body>
+
+</html>
